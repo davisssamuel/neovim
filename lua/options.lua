@@ -1,12 +1,10 @@
 -- Appearance
-vim.opt.termguicolors = true
-vim.opt.winborder = "none"
-
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.signcolumn = "yes"
 vim.opt.cursorline = true
 
+vim.opt.winborder = "solid"
 vim.opt.laststatus = 3 -- single statusline across left/right splits
 vim.opt.cmdheight = 0 -- single statusline at bottom of editor
 

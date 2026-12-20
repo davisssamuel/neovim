@@ -1,6 +1,6 @@
 vim.pack.add({
+    { src = "https://github.com/davisssamuel/graphite.vim" },
 	{ src = "https://github.com/lewis6991/gitsigns.nvim" },
-	{ src = "https://github.com/navarasu/onedark.nvim" },
 	{ src = "https://github.com/neovim/nvim-lspconfig" },
 	{ src = "https://github.com/nvim-lualine/lualine.nvim" },
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
@@ -12,18 +12,11 @@ vim.pack.add({
 	{ src = "https://github.com/stevearc/oil.nvim" },
 })
 
-local onedark = require("onedark")
-onedark.setup({
-	style = "dark",
-	transparent = true,
-	highlights = {
-		["@punctuation.bracket"] = { fmt = "none" },
-		["@punctuation.brace"] = { fmt = "none" },
-		["@constructor"] = { fg = "@punctuation.bracket", fmt = "none" },
-	},
-})
-onedark.load()
+-- graphite.vim
+vim.opt.termguicolors = true
+vim.cmd.colorscheme('graphite')
 
+-- lualine.nvim
 local lualine = require("lualine")
 lualine.setup({
 	options = {
@@ -39,6 +32,7 @@ lualine.setup({
 	},
 })
 
+-- oil.nvim
 local oil = require("oil")
 oil.setup({
 	delete_to_trash = true,
@@ -46,18 +40,20 @@ oil.setup({
 	view_options = { show_hidden = true },
 })
 
+-- blink.cmp
 local cmp = require("blink.cmp")
 cmp.build():pwait()
 cmp.setup()
 
+-- blink.pairs
 local pairs = require("blink.pairs")
-pairs.download():pwait(60000)
 pairs.setup({
 	highlights = {
 		enabled = false,
 	},
 })
 
+-- conform.nvim
 local conform = require("conform")
 conform.setup({
 	formatters_by_ft = {
@@ -73,6 +69,7 @@ conform.setup({
 	},
 })
 
+-- tree-sitter
 -- NOTE: must have tree-sitter and tree-sitter-cli installed
 require("nvim-treesitter").install({
 	"bash",
